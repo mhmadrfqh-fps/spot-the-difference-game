@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Lanterns — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="brand">
+      <div class="lantern-dot"></div>
+      <div>
+        <h1>Twin Lanterns</h1>
+        <p>spot the difference</p>
+      </div>
+    </div>
+    <div class="stat" id="levelStat"><span class="stat-label">Level</span><span class="stat-value" id="levelValue">1 / 8</span></div>
+    <div class="stat big" id="foundStat"><span class="stat-label">Found</span><span class="stat-value" id="foundValue">0 of 5</span></div>
+    <div class="stat" id="remainStat"><span class="stat-label">Remaining</span><span class="stat-value" id="remainValue">5</span></div>
+    <div class="stat" id="scoreStat"><span class="stat-label">Score</span><span class="stat-value" id="scoreValue">0</span></div>
+    <div class="stat" id="mistakeStat"><span class="stat-label">Mistakes</span><span class="stat-value" id="mistakeValue">0</span></div>
+    <button id="hintBtn" type="button">Hint <span id="hintCount">3</span></button>
+    <button id="restartBtn" type="button">Restart</button>
+  </header>
+  <div id="timerWrap"><div id="timerBar"></div><span id="timerText">2:00</span></div>
+  <div id="levelName">Level 1 · Harbor Dawn</div>
+  <main id="stage">
+    <figure class="panel" id="panelLeft">
+      <canvas id="canvasLeft" width="560" height="560"></canvas>
+      <figcaption>Original</figcaption>
+    </figure>
+    <figure class="panel" id="panelRight">
+      <canvas id="canvasRight" width="560" height="560"></canvas>
+      <figcaption>Twin</figcaption>
+    </figure>
+    <div id="overlay" class="hidden">
+      <div id="overlayCard">
+        <h2 id="overlayTitle">Level complete!</h2>
+        <p id="overlayText"></p>
+        <div id="overlayStars"></div>
+        <button id="overlayBtn" type="button">Next level</button>
+      </div>
+    </div>
+  </main>
+  <footer id="help">
+    Click a difference on either picture. Wrong clicks cost 5 seconds and 25 points.
+    Keys: <b>H</b> hint · <b>R</b> restart · arrow keys move the ring, <b>Enter</b> marks it.
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
